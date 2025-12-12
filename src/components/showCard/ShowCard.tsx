@@ -8,53 +8,67 @@ export interface ShowCardProps {
   ticketsLeft: number;
   image: string;
 }
+const BUTTON_INTERESTED_STATUS = {
+  ADDED: "Add to interested",
+  REMOVE: "Remove from interested",
+};
 
-export default function ShowCard(ShowProps: ShowCardProps) {
-  const [isInterested, setisInterested] = useState(false);
+const INTERESTED_STATUS = {
+  ADDED: "This show is in your interested list 🎟️",
+  NOT_ADDED: "You haven't added this show yet",
+};
+
+const TICKETS_STATUS = {
+  SOLD_OUT: "SOLD OUT",
+  LAST_TICKETS: "Last tickets hurry up!",
+  AVAILABLE: "Tickets available",
+};
+
+export default function ShowCard({
+  artist,
+  stage,
+  day,
+  hour,
+  ticketsLeft,
+  image,
+}: ShowCardProps) {
+  const [isInterested, setIsInterested] = useState(false);
   const [ticketsStatusText, setTicketsStatusText] = useState("");
 
   useEffect(() => {
-    handleTicketsStatusText(ShowProps.ticketsLeft);
+    const handleTicketsStatusText = (ticketsLeft: number) => {
+      if (ticketsLeft === 0) {
+        setTicketsStatusText(TICKETS_STATUS.SOLD_OUT);
+        return;
+      }
+      if (ticketsLeft > 0 && ticketsLeft <= 30) {
+        setTicketsStatusText(TICKETS_STATUS.LAST_TICKETS);
+        return;
+      }
+
+      setTicketsStatusText(TICKETS_STATUS.AVAILABLE);
+    };
+    handleTicketsStatusText(ticketsLeft);
   }, []);
 
-  const handleTicketsStatusText = (ticketsLeft: number) => {
-    if (ticketsLeft === 0) {
-      setTicketsStatusText("SOLD OUT");
-    }
-
-    if (ticketsLeft > 0 && ticketsLeft <= 30) {
-      setTicketsStatusText("Last tickets hurry up!");
-    }
-
-    if (ticketsLeft > 30) {
-      setTicketsStatusText("Tickets available");
-    }
-  };
-
-  //  Function that toggles true/false in isInterested
-
   const handleToggleInterested = () => {
-    setisInterested(!isInterested);
+    setIsInterested(!isInterested);
   };
 
   return (
     <article className="show-card">
       <div className="show-image-wrapper">
-        <img
-          src={ShowProps.image}
-          alt={ShowProps.artist}
-          className="show-image"
-        />
+        <img src={image} alt={artist} className="show-image" />
 
         <div className="show-image-placeholder">Image goes here</div>
       </div>
 
       <header className="show-header">
         <h2 className="show-artist">
-          {isInterested ? "⭐ " : ""} {ShowProps.artist}
+          {isInterested ? "⭐ " : ""} {artist}
         </h2>
         <p className="show-meta">
-          {ShowProps.stage}· {ShowProps.day} ·{ShowProps.hour}
+          {stage}· {day} ·{hour}
         </p>
       </header>
 
@@ -62,14 +76,14 @@ export default function ShowCard(ShowProps: ShowCardProps) {
         <p className="tickets-status">{ticketsStatusText}</p>
 
         <p className="interested-status">
-          {isInterested
-            ? "This show is in your interested list 🎟️"
-            : "You haven't added this show yet"}
+          {isInterested ? INTERESTED_STATUS.ADDED : INTERESTED_STATUS.NOT_ADDED}
         </p>
       </section>
 
       <button className="interested-button" onClick={handleToggleInterested}>
-        {isInterested ? "Remove from interested" : "Add to interested"}
+        {isInterested
+          ? BUTTON_INTERESTED_STATUS.REMOVE
+          : BUTTON_INTERESTED_STATUS.ADDED}
       </button>
     </article>
   );
