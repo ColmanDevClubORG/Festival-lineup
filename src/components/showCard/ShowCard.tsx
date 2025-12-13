@@ -1,9 +1,7 @@
-import { useInterested } from "../../hooks/useInterested";
-import {
-  getInterestedStatusText,
-  getTicketsStatusText,
-} from "../../utils/showCardUtils";
+import { getArtistPrefix, getInterestedButtonText } from "../../utils/showCardUtils";
+import {getInterestedStatusText,getTicketsStatusText} from "../../utils/showCardUtils";
 import type { Show } from "../../interfaces/show";
+import { useInterested } from "../../hooks/useInterested";
 
 export default function ShowCard({
   artist,
@@ -18,6 +16,8 @@ export default function ShowCard({
 
   const ticketsStatusText = getTicketsStatusText(ticketsLeft);
   const interestedText = getInterestedStatusText(isInterested);
+  const artistPrefix = getArtistPrefix(isInterested);
+  const buttonText = getInterestedButtonText(isInterested);
 
   return (
     <article className="show-card">
@@ -27,7 +27,7 @@ export default function ShowCard({
 
       <header className="show-header">
         <h2 className="show-artist">
-          {isInterested ? "⭐ " : ""}
+          {artistPrefix}
           {artist}
         </h2>
         <p className="show-meta">
@@ -42,7 +42,7 @@ export default function ShowCard({
       </section>
 
       <button className="interested-button" onClick={toggleInterested}>
-        {isInterested ? "Remove from my list" : "Mark as interested"}
+        {buttonText}
       </button>
     </article>
   );

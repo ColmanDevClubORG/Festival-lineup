@@ -10,3 +10,12 @@ export const SHOW_CARD_LIMITS = {
   SOLD_OUT: 0,
   LAST_TICKETS_THRESHOLD: 30,
 } as const;
+
+export const SHOW_CARD_BUTTON_TEXT = {
+  REMOVE: "Remove from my list",
+  ADD: "Mark as interested",
+} as const;
+
+export const SHOW_CARD_UI = {
+  INTERESTED_ICON: "⭐ ",
+} as const;
