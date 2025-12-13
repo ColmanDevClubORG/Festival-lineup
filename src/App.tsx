@@ -57,16 +57,7 @@ export default function App() {
       <main>
         <div className="shows-grid">
           {shows.map((show) => {
-            return (
-              <ShowCard
-                artist={show.artist}
-                stage={show.stage}
-                day={show.day}
-                hour={show.hour}
-                ticketsLeft={show.ticketsLeft}
-                image={show.image}
-              />
-            );
+            return <ShowCard {...show} key={show.id} />;
           })}
         </div>
       </main>
