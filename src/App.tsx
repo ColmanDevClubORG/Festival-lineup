@@ -56,7 +56,9 @@ export default function App() {
 
       <main>
         <div className="shows-grid">
-        {/* TODO - shows.map((show)=>{ return <ShowCard id={show.id} .../> })*/}
+          {shows.map((show) => {
+            return <ShowCard {...show} key={show.id} />;
+          })}
         </div>
       </main>
     </div>
