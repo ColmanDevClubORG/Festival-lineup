@@ -17,7 +17,7 @@ export interface ShowData {
 const shows: ShowData[] = [
   {
     id: 1,
-    artist: "Noga Erez",
+    artist: "ACDC",
     stage: "Main Stage",
     day: "Thursday",
     hour: "21:00",
@@ -26,18 +26,18 @@ const shows: ShowData[] = [
   },
   {
     id: 2,
-    artist: "Tuna",
+    artist: "Scardust",
     stage: "Indie Stage",
-    day: "Friday",
+    day: "Motzash",
     hour: "22:30",
     ticketsLeft: 18,
     image: tunaImg,
   },
   {
     id: 3,
-    artist: "Jazz Ensemble",
-    stage: "Jazz Hall",
-    day: "Saturday",
+    artist: "Nightwish",
+    stage: "Super Hall",
+    day: "Sunday",
     hour: "19:00",
     ticketsLeft: 85,
     image: jazzImg,
@@ -56,7 +56,17 @@ export default function App() {
 
       <main>
         <div className="shows-grid">
-        {/* TODO - shows.map((show)=>{ return <ShowCard id={show.id} .../> })*/}
+          {shows.map((show) =>
+            (<ShowCard
+              id={show.id}
+              artist={show.artist}
+              stage={show.stage}
+              day={show.day}
+              hour={show.hour}
+              ticketsLeft={show.ticketsLeft}
+              image={show.image}
+              />
+            ))}
         </div>
       </main>
     </div>
