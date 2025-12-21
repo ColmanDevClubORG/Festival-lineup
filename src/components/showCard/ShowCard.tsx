@@ -10,63 +10,70 @@ export interface ShowCardProps {
 }
 
 export default function ShowCard(
-  /* TODO 1: Accept props with ShowCardProps type here */
+  {
+    artist,
+    stage,
+    day,
+    hour,
+    ticketsLeft,
+    image,
+  }: ShowCardProps
 ) {
-  // TODO 2: Create state called isInterested of type boolean (default false)
-  // const [isInterested, setIsInterested] = ...
 
-  // TODO 3: Function that toggles true/false in isInterested
-  // function handleToggleInterested() {}
+  const [isInterested, setIsInterested] = useState(false);
 
-  // TODO 4: Create ticketsStatusText (string):
-  // 0 → "SOLD OUT"
-  // 1–30 → "Last tickets – hurry up!"
-  // >30 → "Tickets available"
+  const handleToggleInterested = (): void => {
+    setIsInterested(!isInterested)
+  }
 
-  // TODO 5: Create text for interest status based on isInterested:
-  // false → "You haven't added this show yet"
-  // true → "This show is in your interested list 🎟️"
+  const ticketsStatusText = (): string => {
+    if (ticketsLeft == 0) {
+      return "SOLD OUT"
+    }
+    else if (ticketsLeft > 1 && ticketsLeft < 30) {
+      return "Last tickets – hurry up!"
+    }
+    else {
+      return "Tickets available"
+    }
+  }
+
+  const interestText=isInterested ? "This show is in your interested list 🎟️":"You haven't added this show yet"
 
   return (
     <article className="show-card">
       <div className="show-image-wrapper">
-        {/* TODO 6: Replace placeholder with real <img> from props */}
-        {/* <img src={image} alt={artist} className="show-image" /> */}
-        <div className="show-image-placeholder">Image goes here</div>
+        <div className="show-image-placeholder">
+          <img src={image} alt={artist} className="show-image" />
+        </div>
       </div>
 
       <header className="show-header">
         <h2 className="show-artist">
-          {/* TODO 7: If isInterested → show ⭐ before artist name */}
-          "Artist name here"
+          {isInterested ? "⭐" : ""}
+          {artist}
         </h2>
         <p className="show-meta">
-          {/* TODO 8: Display stage, day, hour from props */}
-          "Stage · Day · Hour"
+          {stage} · {day} · {hour}
         </p>
       </header>
 
       <section className="show-info">
         <p className="tickets-status">
-          {/* TODO 9: Display the ticketsStatusText */}
-          "Tickets status text"
+          {ticketsStatusText()}
+
         </p>
 
         <p className="interested-status">
-          {/* TODO 10: Display the interestedText */}
-          "Interested status text"
+          {interestText}
         </p>
       </section>
 
       <button
         className="interested-button"
-        // TODO 11: Connect onClick to handleToggleInterested function
+        onClick={handleToggleInterested}
       >
-        {/* TODO 12: Button text:
-            false → "Mark as interested"
-            true  → "Remove from my list"
-        */}
-        "Button text"
+        {isInterested ?  "Remove from my list": "Mark as interested"}
       </button>
     </article>
   );
